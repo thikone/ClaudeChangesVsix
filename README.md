@@ -81,3 +81,6 @@ hooks/      track.ps1, common.ps1, VsBridge.ps1, commands/vs-review.md, install-
 src/        the VSIX (AsyncPackage, tool window, VSCT command table)
 tools/      build.ps1 (vswhere + MSBuild + VSIXInstaller), simulate-turn.ps1
 ```
+
+## License
+[GNU Affero General Public License v3.0](LICENSE) © Andrey Kharitonkin

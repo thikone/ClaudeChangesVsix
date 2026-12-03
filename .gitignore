@@ -4,3 +4,4 @@ obj/
 *.user
 hooks/sessions/
 hooks/track.log
+dist/

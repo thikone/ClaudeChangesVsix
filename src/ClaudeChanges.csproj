@@ -43,6 +43,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Shown by the VSIX installer (manifest <License>). -->
+    <Content Include="..\LICENSE" Link="LICENSE" IncludeInVSIX="true" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Design" />
   </ItemGroup>

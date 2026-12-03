@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="ClaudeChanges.e22045af-8523-4649-96b0-099c6f54f2ae" Version="1.0.0" Language="en-US" Publisher="Local" />
+    <Identity Id="ClaudeChanges.e22045af-8523-4649-96b0-099c6f54f2ae" Version="1.0.0" Language="en-US" Publisher="Andrey Kharitonkin" />
     <DisplayName>Claude Changes</DisplayName>
     <Description xml:space="preserve">Read-only review panel for files changed by Claude Code: change sets per turn, diffs against HEAD or the state before the turn, review marks. Never stages or commits.</Description>
+    <MoreInfo>https://github.com/thikone/ClaudeChangesVsix</MoreInfo>
+    <License>LICENSE</License>
     <Tags>Claude;Git;Review</Tags>
   </Metadata>
   <Installation>
