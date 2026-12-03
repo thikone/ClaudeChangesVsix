@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Include href="KnownImageIds.vsct" />
+
+  <Commands package="guidPackage">
+
+    <Menus>
+      <Menu guid="guidCmdSet" id="Toolbar" type="ToolWindowToolbar">
+        <CommandFlag>DefaultDocked</CommandFlag>
+        <Strings><ButtonText>Claude Changes</ButtonText></Strings>
+      </Menu>
+
+      <Menu guid="guidCmdSet" id="ViewModeController" priority="0x0100" type="MenuControllerLatched">
+        <Parent guid="guidCmdSet" id="grpTbView" />
+        <CommandFlag>IconAndText</CommandFlag>
+        <CommandFlag>TextIsAnchorCommand</CommandFlag>
+        <Strings><ButtonText>View Mode</ButtonText></Strings>
+      </Menu>
+
+      <Menu guid="guidCmdSet" id="FileContextMenu" type="Context">
+        <Strings><ButtonText>Claude Changes File</ButtonText></Strings>
+      </Menu>
+      <Menu guid="guidCmdSet" id="SetContextMenu" type="Context">
+        <Strings><ButtonText>Claude Changes Set</ButtonText></Strings>
+      </Menu>
+      <Menu guid="guidCmdSet" id="GroupContextMenu" type="Context">
+        <Strings><ButtonText>Claude Changes Group</ButtonText></Strings>
+      </Menu>
+
+      <Menu guid="guidCmdSet" id="GitSubmenu" priority="0x0100" type="Menu">
+        <Parent guid="guidCmdSet" id="grpFileGit" />
+        <Strings><ButtonText>&amp;Git</ButtonText></Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <!-- toolbar -->
+      <Group guid="guidCmdSet" id="grpTbView" priority="0x0100"><Parent guid="guidCmdSet" id="Toolbar" /></Group>
+      <Group guid="guidCmdSet" id="grpTbDbl" priority="0x0200"><Parent guid="guidCmdSet" id="Toolbar" /></Group>
+      <Group guid="guidCmdSet" id="grpTbBase" priority="0x0300"><Parent guid="guidCmdSet" id="Toolbar" /></Group>
+      <Group guid="guidCmdSet" id="grpTbToggles" priority="0x0400"><Parent guid="guidCmdSet" id="Toolbar" /></Group>
+      <Group guid="guidCmdSet" id="grpTbActions" priority="0x0500"><Parent guid="guidCmdSet" id="Toolbar" /></Group>
+      <Group guid="guidCmdSet" id="grpViewModes" priority="0x0100"><Parent guid="guidCmdSet" id="ViewModeController" /></Group>
+
+      <!-- file context menu -->
+      <Group guid="guidCmdSet" id="grpFileOpen" priority="0x0100"><Parent guid="guidCmdSet" id="FileContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpFileLocate" priority="0x0200"><Parent guid="guidCmdSet" id="FileContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpFileCopy" priority="0x0300"><Parent guid="guidCmdSet" id="FileContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpFileGit" priority="0x0400"><Parent guid="guidCmdSet" id="FileContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpFileReview" priority="0x0500"><Parent guid="guidCmdSet" id="FileContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpGitSub" priority="0x0100"><Parent guid="guidCmdSet" id="GitSubmenu" /></Group>
+
+      <!-- set context menu -->
+      <Group guid="guidCmdSet" id="grpSetSession" priority="0x0100"><Parent guid="guidCmdSet" id="SetContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpSetActions" priority="0x0200"><Parent guid="guidCmdSet" id="SetContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpSetRemove" priority="0x0300"><Parent guid="guidCmdSet" id="SetContextMenu" /></Group>
+
+      <!-- folder / project group context menu -->
+      <Group guid="guidCmdSet" id="grpGroupActions" priority="0x0100"><Parent guid="guidCmdSet" id="GroupContextMenu" /></Group>
+      <Group guid="guidCmdSet" id="grpGroupCopy" priority="0x0200"><Parent guid="guidCmdSet" id="GroupContextMenu" /></Group>
+    </Groups>
+
+    <Buttons>
+      <!-- View mode -->
+      <Button guid="guidCmdSet" id="ViewFlat" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpViewModes" />
+        <Icon guid="ImageCatalogGuid" id="ListView" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Flat List</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ViewFolder" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpViewModes" />
+        <Icon guid="ImageCatalogGuid" id="FolderClosed" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Tree by Folder</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ViewProject" priority="0x0300" type="Button">
+        <Parent guid="guidCmdSet" id="grpViewModes" />
+        <Icon guid="ImageCatalogGuid" id="GroupBy" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Group by Project</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ViewProjectFolder" priority="0x0400" type="Button">
+        <Parent guid="guidCmdSet" id="grpViewModes" />
+        <Icon guid="ImageCatalogGuid" id="Hierarchy" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Project › Folder Tree</ButtonText></Strings>
+      </Button>
+
+      <!-- Double-click mode -->
+      <Button guid="guidCmdSet" id="DblOpen" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbDbl" />
+        <Icon guid="ImageCatalogGuid" id="OpenFile" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Double-click: Open File</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="DblDiffSplit" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbDbl" />
+        <Icon guid="ImageCatalogGuid" id="CompareFiles" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Double-click: Side-by-side Diff</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="DblDiffInline" priority="0x0300" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbDbl" />
+        <Icon guid="ImageCatalogGuid" id="Diff" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Double-click: Inline Diff</ButtonText></Strings>
+      </Button>
+
+      <!-- Diff base -->
+      <Button guid="guidCmdSet" id="BaseHead" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbBase" />
+        <Icon guid="ImageCatalogGuid" id="Branch" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Compare with HEAD</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="BaseTurn" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbBase" />
+        <Icon guid="ImageCatalogGuid" id="History" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Compare with State Before the Turn</ButtonText></Strings>
+      </Button>
+
+      <!-- Toggles -->
+      <Button guid="guidCmdSet" id="HideCommitted" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbToggles" />
+        <Icon guid="ImageCatalogGuid" id="Filter" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Hide Committed Files</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="AutoPin" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbToggles" />
+        <Icon guid="ImageCatalogGuid" id="Pin" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Auto-pin Files of New Change Sets</ButtonText></Strings>
+      </Button>
+
+      <!-- Actions -->
+      <Button guid="guidCmdSet" id="PrevFile" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="MoveUp" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Previous Changed File</ButtonText>
+          <CanonicalName>.ClaudeChanges.PreviousFile</CanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="NextFile" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="MoveDown" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Next Changed File</ButtonText>
+          <CanonicalName>.ClaudeChanges.NextFile</CanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="CollapseAll" priority="0x0300" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="CollapseAll" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Collapse All</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="Refresh" priority="0x0400" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="Refresh" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Refresh</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ClearHistory" priority="0x0500" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="ClearWindowContent" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Clear History</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="Options" priority="0x0600" type="Button">
+        <Parent guid="guidCmdSet" id="grpTbActions" />
+        <Icon guid="ImageCatalogGuid" id="Settings" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Options…</ButtonText></Strings>
+      </Button>
+
+      <!-- File context menu -->
+      <Button guid="guidCmdSet" id="Open" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileOpen" />
+        <Icon guid="ImageCatalogGuid" id="OpenFile" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>&amp;Open</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="OpenWith" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileOpen" />
+        <Strings><ButtonText>Open Wit&amp;h…</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="DiffSplit" priority="0x0300" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileOpen" />
+        <Icon guid="ImageCatalogGuid" id="CompareFiles" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>&amp;Diff Side-by-side</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="DiffInline" priority="0x0400" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileOpen" />
+        <Icon guid="ImageCatalogGuid" id="Diff" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>Diff &amp;Inline</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="PinTab" priority="0x0500" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileOpen" />
+        <Icon guid="ImageCatalogGuid" id="Pin" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Open as &amp;Pinned Tab</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="Locate" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileLocate" />
+        <Icon guid="ImageCatalogGuid" id="Sync" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>&amp;Locate in Solution Explorer</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="OpenFolder" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileLocate" />
+        <Icon guid="ImageCatalogGuid" id="OpenFolder" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Open Containing &amp;Folder</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="CopyFullPath" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileCopy" />
+        <Icon guid="ImageCatalogGuid" id="Copy" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Copy Full &amp;Path</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="CopyRelPath" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileCopy" />
+        <Strings><ButtonText>Copy &amp;Relative Path</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="GitHistory" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpGitSub" />
+        <Icon guid="ImageCatalogGuid" id="History" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>View &amp;History</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="GitBlame" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpGitSub" />
+        <Strings><ButtonText>&amp;Blame (Annotate)</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ToggleReviewed" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileReview" />
+        <Icon guid="ImageCatalogGuid" id="Checkmark" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>TextChanges</CommandFlag>
+        <Strings><ButtonText>Mark as Re&amp;viewed</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="ToggleReviewedNext" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpFileReview" />
+        <Icon guid="ImageCatalogGuid" id="StatusOK" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Toggle Reviewed and Open &amp;Next Unreviewed</ButtonText>
+          <CanonicalName>.ClaudeChanges.ToggleReviewedAndNext</CanonicalName>
+        </Strings>
+      </Button>
+
+      <!-- Set context menu -->
+      <Button guid="guidCmdSet" id="CopySessionId" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetSession" />
+        <Icon guid="ImageCatalogGuid" id="Key" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Copy &amp;Session ID</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="CopyResume" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetSession" />
+        <Icon guid="ImageCatalogGuid" id="Console" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Copy &amp;Resume Command (PowerShell)</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="PinAll" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetActions" />
+        <Icon guid="ImageCatalogGuid" id="Pin" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Open All as &amp;Pinned Tabs</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="MarkAllReviewed" priority="0x0200" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetActions" />
+        <Icon guid="ImageCatalogGuid" id="Checkmark" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Mark All Re&amp;viewed</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="CollapseOthers" priority="0x0300" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetActions" />
+        <Icon guid="ImageCatalogGuid" id="CollapseAll" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>&amp;Collapse Other Sets</ButtonText></Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="RemoveSet" priority="0x0100" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetRemove" />
+        <Icon guid="ImageCatalogGuid" id="DeleteListItem" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings><ButtonText>Re&amp;move from History</ButtonText></Strings>
+      </Button>
+
+      <!-- Global commands -->
+      <Button guid="guidCmdSet" id="ShowWindow" priority="0x0100" type="Button">
+        <Parent guid="guidSHLMainMenu" id="IDG_VS_WNDO_OTRWNDWS1" />
+        <Icon guid="ImageCatalogGuid" id="Changeset" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <Strings>
+          <ButtonText>Claude Changes</ButtonText>
+          <CanonicalName>.ClaudeChanges.ShowWindow</CanonicalName>
+        </Strings>
+      </Button>
+      <Button guid="guidCmdSet" id="PinLastSet" priority="0x0400" type="Button">
+        <Parent guid="guidCmdSet" id="grpSetActions" />
+        <Icon guid="ImageCatalogGuid" id="Pin" />
+        <CommandFlag>IconIsMoniker</CommandFlag>
+        <CommandFlag>CommandWellOnly</CommandFlag>
+        <Strings>
+          <ButtonText>Pin All Files of the Last Change Set</ButtonText>
+          <CanonicalName>.ClaudeChanges.PinLastSet</CanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <CommandPlacements>
+    <!-- group (folder/project) context menu reuses set/file commands -->
+    <CommandPlacement guid="guidCmdSet" id="PinAll" priority="0x0100"><Parent guid="guidCmdSet" id="grpGroupActions" /></CommandPlacement>
+    <CommandPlacement guid="guidCmdSet" id="MarkAllReviewed" priority="0x0200"><Parent guid="guidCmdSet" id="grpGroupActions" /></CommandPlacement>
+    <CommandPlacement guid="guidCmdSet" id="CopyFullPath" priority="0x0100"><Parent guid="guidCmdSet" id="grpGroupCopy" /></CommandPlacement>
+    <CommandPlacement guid="guidCmdSet" id="OpenFolder" priority="0x0200"><Parent guid="guidCmdSet" id="grpGroupCopy" /></CommandPlacement>
+    <!-- Prev/Next also in the file menu: commands that live only on a tool-window toolbar get no command name. -->
+    <CommandPlacement guid="guidCmdSet" id="PrevFile" priority="0x0300"><Parent guid="guidCmdSet" id="grpFileReview" /></CommandPlacement>
+    <CommandPlacement guid="guidCmdSet" id="NextFile" priority="0x0400"><Parent guid="guidCmdSet" id="grpFileReview" /></CommandPlacement>
+  </CommandPlacements>
+
+  <KeyBindings>
+    <!-- Verified unused in VS 2026 18.9 (default scheme): Ctrl+Shift+Alt+F1..F5.
+         Taken: Ctrl+Alt+F7..F10 and Ctrl+Shift+Alt+F6..F8, F11, F12. -->
+    <KeyBinding guid="guidCmdSet" id="ShowWindow" editor="guidVSStd97" key1="VK_F1" mod1="Control Alt Shift" />
+    <KeyBinding guid="guidCmdSet" id="PrevFile" editor="guidVSStd97" key1="VK_F2" mod1="Control Alt Shift" />
+    <KeyBinding guid="guidCmdSet" id="NextFile" editor="guidVSStd97" key1="VK_F3" mod1="Control Alt Shift" />
+    <KeyBinding guid="guidCmdSet" id="ToggleReviewedNext" editor="guidVSStd97" key1="VK_F4" mod1="Control Alt Shift" />
+    <KeyBinding guid="guidCmdSet" id="PinLastSet" editor="guidVSStd97" key1="VK_F5" mod1="Control Alt Shift" />
+  </KeyBindings>
+
+  <Symbols>
+    <GuidSymbol name="guidPackage" value="{3adc501f-4970-4c5a-a7e3-6107f72fe51d}" />
+
+    <GuidSymbol name="guidCmdSet" value="{f4b607bd-90bc-4a11-acb8-ad737ca05931}">
+      <IDSymbol name="Toolbar" value="0x1000" />
+      <IDSymbol name="FileContextMenu" value="0x1001" />
+      <IDSymbol name="SetContextMenu" value="0x1002" />
+      <IDSymbol name="GroupContextMenu" value="0x1003" />
+      <IDSymbol name="ViewModeController" value="0x1004" />
+      <IDSymbol name="GitSubmenu" value="0x1005" />
+
+      <IDSymbol name="grpTbView" value="0x1100" />
+      <IDSymbol name="grpTbDbl" value="0x1101" />
+      <IDSymbol name="grpTbBase" value="0x1102" />
+      <IDSymbol name="grpTbToggles" value="0x1103" />
+      <IDSymbol name="grpTbActions" value="0x1104" />
+      <IDSymbol name="grpViewModes" value="0x1105" />
+      <IDSymbol name="grpFileOpen" value="0x1110" />
+      <IDSymbol name="grpFileLocate" value="0x1111" />
+      <IDSymbol name="grpFileCopy" value="0x1112" />
+      <IDSymbol name="grpFileGit" value="0x1113" />
+      <IDSymbol name="grpFileReview" value="0x1114" />
+      <IDSymbol name="grpGitSub" value="0x1115" />
+      <IDSymbol name="grpSetSession" value="0x1120" />
+      <IDSymbol name="grpSetActions" value="0x1121" />
+      <IDSymbol name="grpSetRemove" value="0x1122" />
+      <IDSymbol name="grpGroupActions" value="0x1130" />
+      <IDSymbol name="grpGroupCopy" value="0x1131" />
+
+      <IDSymbol name="ViewFlat" value="0x0100" />
+      <IDSymbol name="ViewFolder" value="0x0101" />
+      <IDSymbol name="ViewProject" value="0x0102" />
+      <IDSymbol name="ViewProjectFolder" value="0x0103" />
+      <IDSymbol name="DblOpen" value="0x0110" />
+      <IDSymbol name="DblDiffSplit" value="0x0111" />
+      <IDSymbol name="DblDiffInline" value="0x0112" />
+      <IDSymbol name="BaseHead" value="0x0120" />
+      <IDSymbol name="BaseTurn" value="0x0121" />
+      <IDSymbol name="HideCommitted" value="0x0130" />
+      <IDSymbol name="AutoPin" value="0x0131" />
+      <IDSymbol name="PrevFile" value="0x0140" />
+      <IDSymbol name="NextFile" value="0x0141" />
+      <IDSymbol name="CollapseAll" value="0x0142" />
+      <IDSymbol name="Refresh" value="0x0143" />
+      <IDSymbol name="ClearHistory" value="0x0144" />
+      <IDSymbol name="Options" value="0x0145" />
+
+      <IDSymbol name="Open" value="0x0200" />
+      <IDSymbol name="OpenWith" value="0x0201" />
+      <IDSymbol name="DiffSplit" value="0x0202" />
+      <IDSymbol name="DiffInline" value="0x0203" />
+      <IDSymbol name="PinTab" value="0x0204" />
+      <IDSymbol name="Locate" value="0x0205" />
+      <IDSymbol name="OpenFolder" value="0x0206" />
+      <IDSymbol name="CopyFullPath" value="0x0207" />
+      <IDSymbol name="CopyRelPath" value="0x0208" />
+      <IDSymbol name="GitHistory" value="0x0209" />
+      <IDSymbol name="GitBlame" value="0x020A" />
+      <IDSymbol name="ToggleReviewed" value="0x020B" />
+
+      <IDSymbol name="CopySessionId" value="0x0300" />
+      <IDSymbol name="CopyResume" value="0x0301" />
+      <IDSymbol name="PinAll" value="0x0302" />
+      <IDSymbol name="MarkAllReviewed" value="0x0303" />
+      <IDSymbol name="CollapseOthers" value="0x0304" />
+      <IDSymbol name="RemoveSet" value="0x0305" />
+
+      <IDSymbol name="ShowWindow" value="0x0400" />
+      <IDSymbol name="ToggleReviewedNext" value="0x0401" />
+      <IDSymbol name="PinLastSet" value="0x0402" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

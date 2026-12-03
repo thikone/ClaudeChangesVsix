@@ -1,0 +1,5 @@
+# Windows-only project: keep CRLF in the working tree for every text file.
+* text=auto eol=crlf
+*.png binary
+*.ico binary
+*.vsix binary
